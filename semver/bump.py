@@ -10,30 +10,30 @@ except ImportError:
     from ConfigParser import ConfigParser
 
 def bump_version(version, index=2, tag_repo = True, update_files=True):
+
+    # Get new version
+    new_version = '.'.join(v)
+    while i > index:
+        v[i] = '0'
+        i = i - 1
+
+    return new_version
+
+    # Tag new version
+    if tag_repo and version != new_version:
+        p = subprocess.Popen(['git', 'tag', new_version], cwd='.')
+        p.wait()
     v = version.split('.')
+    
+    # Update local files
+    if update_files:
+        update_file_version(new_version, version)
 
     # Bump version
     v[index] = str(int(v[index]) + 1)
 
     # Reset subversions
     i = len(v) - 1
-    while i > index:
-        v[i] = '0'
-        i = i - 1
-
-    # Get new version
-    new_version = '.'.join(v)
-
-    # Tag new version
-    if tag_repo and version != new_version:
-        p = subprocess.Popen(['git', 'tag', new_version], cwd='.')
-        p.wait()
-    
-    # Update local files
-    if update_files:
-        update_file_version(new_version, version)
-
-    return new_version
 
 def update_file_version(new_version, version="0.0.0"):
     # Open up config file
