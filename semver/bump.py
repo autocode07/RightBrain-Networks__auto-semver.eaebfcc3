@@ -35,31 +35,10 @@ def bump_version(version, index=2, tag_repo = True, update_files=True):
 
     return new_version
 
-def update_file_version(new_version, version="0.0.0"):
-    # Open up config file
-    config = ConfigParser()
-    config.read('./.bumpversion.cfg')
-
-    for section in config.sections():
-        if len(section) > 17 and section[0:17] == "bumpversion:file:":
-            file_name = section[17:]
-            if os.path.isfile(file_name):
-                # Get search val from config
-                search_val = config.get(section, "search")
-                search_val = process_config_string(search_val, new_version, version)
-
-                # Get replace val from config
-                replace_val = config.get(section, "replace")
-                replace_val = process_config_string(replace_val, new_version, version)
-
-                # Update replace values in file
-                with open(file_name, 'r') as file:
-                    filedata = file.read()
-                filedata =filedata.replace(search_val,replace_val)
-                with open(file_name, 'w') as file:
-                    file.write(filedata)                
-            else:
-                logger.warning("Tried to version file: `" + file_name + "` but it doesn't exist!")
+def update_file_version(new_version, version='0.0.0'):
+    """TODO: Implement this function"""
+    pass
 
 def process_config_string(cfg_string, new_version, version):
-    return cfg_string.replace("{new_version}", new_version).replace("{current_version}", version)
+    """TODO: Implement this function"""
+    pass

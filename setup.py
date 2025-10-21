@@ -21,9 +21,8 @@ with open(path.join(here, 'README.md'), encoding='utf-8') as f:
     long_description = f.read()
 
 def read(*parts):
-    # intentionally *not* adding an encoding option to open
-    # see here: https://github.com/pypa/virtualenv/issues/201#issuecomment-3145690
-    return open(path.join(here, *parts), 'r').read()
+    """TODO: Implement this function"""
+    pass
 
 def find_version(*file_paths):
     version_file = read(*file_paths)

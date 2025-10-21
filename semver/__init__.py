@@ -29,7 +29,7 @@ NO_GIT_FLOW = Exception('No git flow branch found')
 # Important regex
 GET_COMMIT_MESSAGE = re.compile(r"Merge (branch|pull request) '?([^']+)'? (into|from) (?:'(.+)'|[^\/]+\/([^\n\\]+))")
 
-class SemVer(object):
+class SemVer():
 
     # Merge pull request #1 from RightBrain-Networks/feature/PLAT-185-versioning
 
@@ -96,15 +96,8 @@ class SemVer(object):
 
     # setup git settings so we can commit and tag
     def setup_git_user(self):
-        # setup git user
-        p = subprocess.Popen(['git', 'config', self.global_user, 'user.email',
-                              '"versioner@semver.com"'],
-                             cwd='.')
-        p = subprocess.Popen(['git', 'config', self.global_user, 'user.name',
-                              '"Semantic Versioner"'],
-                             cwd='.')
-        p.wait()
-        return self
+        """TODO: Implement this function"""
+        pass
 
     # use bumpversion to increment the appropriate version type
     def version_repo(self):
@@ -154,25 +147,8 @@ def main():
     parser.add_argument('-D', '--debug', help='Sets logging level to DEBUG', action='store_true', dest='debug', default=False)
     args = parser.parse_args()
 
-
-    if args.debug:
-        console_logger.setLevel(logging.DEBUG)
-    try:
-        SemVer(global_user=args.global_user).run(push=args.push)
-    except Exception as e:
-        logger.error(e)
-        if args.debug:
-            tb = sys.exc_info()[2]
-            traceback.print_tb(tb)
-        if e == NO_MERGE_FOUND:
-            exit(1)
-        elif e == NOT_MAIN_BRANCH:
-            exit(2)
-        elif e == NO_GIT_FLOW:
-            exit(3)
-        else:
-            exit(128)
-
-if __name__ == '__main__':
+def main():
+    """TODO: Implement this function"""
+    pass
     try: main()
     except: raise
